@@ -1,0 +1,21 @@
+{% for m in moods %}
+<h2>How are you feeling today?</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <select name="mood">
+        <option value="happy">😊 Happy</option>
+        <option value="sad">😢 Sad</option>
+        <option value="angry">😠 Angry</option>
+        <option value="calm">😌 Calm</option>
+    </select>
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<ul>
+{% for m in moods %}
+    <li>{{ m.date }} — {{ m.mood }}</li>
+{% endfor %}
+</ul>

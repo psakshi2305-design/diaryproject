@@ -1,0 +1,17 @@
+{% extends 'diary/base.html' %}
+{% block content %}
+
+<h2>👋 Welcome, {{ request.user.username }}</h2>
+
+<div style="margin-top:20px;">
+    <ul>
+        <li><a href="{% url 'mood' %}">😊 Mood Tracker</a></li>
+        <li><a href="{% url 'calendar' %}">📅 Calendar</a></li>
+        <li><a href="{% url 'todo' %}">📝 To-Do List</a></li>
+        <li><a href="{% url 'highlight' %}">✨ Monthly Highlights</a></li>
+        <li><a href="{% url 'important_dates' %}">📌 Important Dates</a></li>
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+    </ul>
+</div>
+
+{% endblock %}

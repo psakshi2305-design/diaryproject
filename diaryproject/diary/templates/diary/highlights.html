@@ -1,0 +1,18 @@
+<h2>🌟 Monthly Highlights</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="month" placeholder="Month (e.g. July)" required>
+    <textarea name="highlight" placeholder="Your highlight" required></textarea>
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<ul>
+    {% for h in highlights %}
+        <li><b>{{ h.month }}</b> – {{ h.highlight }}</li>
+    {% empty %}
+        <li>No highlights yet</li>
+    {% endfor %}
+</ul>

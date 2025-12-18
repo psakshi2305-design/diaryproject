@@ -1,0 +1,18 @@
+<h2>📅 Important Dates</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Event name" required>
+    <input type="date" name="date" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<ul>
+    {% for d in dates %}
+        <li>{{ d.date }} — {{ d.title }}</li>
+    {% empty %}
+        <li>No important dates yet</li>
+    {% endfor %}
+</ul>
